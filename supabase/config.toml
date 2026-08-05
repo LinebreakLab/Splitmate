@@ -1,0 +1,17 @@
+# Minimal Supabase CLI config for local development.
+# Run `supabase start` then `supabase db reset` to apply migrations + seed locally.
+project_id = "splitmate"
+
+[db]
+port = 54322
+major_version = 15
+
+[auth]
+enable_signup = true
+# Magic-link email sign-in.
+[auth.email]
+enable_signup = true
+enable_confirmations = false
+
+[storage]
+enabled = true

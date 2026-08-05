@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  SplitMate — "shared table" design system.
+  Warm sand paper, deep pine ink, amber accent. Balance states get dedicated
+  tokens so "owe"/"receive" read identically everywhere. Money uses tabular
+  figures (a ledger reads in columns). Signature: the dashed receipt tear-line.
+*/
+@layer base {
+  :root {
+    --background: 40 33% 96%;
+    --foreground: 174 34% 12%;
+
+    --card: 42 40% 99%;
+    --card-foreground: 174 34% 12%;
+
+    --primary: 174 62% 24%;
+    --primary-foreground: 42 40% 98%;
+
+    --secondary: 40 24% 90%;
+    --secondary-foreground: 174 30% 18%;
+
+    --muted: 40 22% 91%;
+    --muted-foreground: 174 8% 42%;
+
+    --accent: 32 92% 52%;
+    --accent-foreground: 174 40% 12%;
+
+    --destructive: 4 74% 48%;
+    --destructive-foreground: 0 0% 100%;
+
+    --owe: 8 76% 50%;
+    --receive: 152 54% 32%;
+
+    --border: 40 20% 84%;
+    --input: 40 20% 82%;
+    --ring: 174 62% 30%;
+
+    --radius: 1rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11', 'ss01';
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* Money and any figures the user compares should align in columns. */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum';
+  }
+  h1, h2, h3 {
+    @apply font-display;
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer components {
+  /* Signature: a torn-receipt divider. Used sparingly to separate summary from detail. */
+  .receipt-tear {
+    height: 1px;
+    background-image: linear-gradient(
+      to right,
+      hsl(var(--border)) 0 6px,
+      transparent 6px 12px
+    );
+    background-size: 12px 1px;
+    background-repeat: repeat-x;
+  }
+  /* Layered card surface with a faint top highlight, like paper catching light. */
+  .surface {
+    background:
+      linear-gradient(180deg, hsl(42 45% 99%) 0%, hsl(var(--card)) 22%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
